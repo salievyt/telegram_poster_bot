@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Уведомления о Видео</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📺 Уведомления о новых видео</h1>
+            <p class="subtitle">Отправляйте уведомления о новых видео в ваш Telegram канал</p>
+        </header>
+
+        <div class="status-section">
+            <h2>Статус бота</h2>
+            <div id="bot-status" class="status-box">
+                <button id="test-connection" class="btn btn-secondary">Проверить подключение</button>
+                <div id="status-result"></div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Отправить уведомление</h2>
+            <form id="notification-form">
+                <div class="form-group">
+                    <label for="video-title">Название видео *</label>
+                    <input 
+                        type="text" 
+                        id="video-title" 
+                        name="title" 
+                        placeholder="Например: Как создать Telegram бота"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="video-url">Ссылка на видео *</label>
+                    <input 
+                        type="url" 
+                        id="video-url" 
+                        name="url" 
+                        placeholder="https://www.youtube.com/watch?v=..."
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Описание (необязательно)</label>
+                    <textarea 
+                        id="description" 
+                        name="description" 
+                        rows="4"
+                        placeholder="Краткое описание видео..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">📤 Отправить уведомление</button>
+            </form>
+
+            <div id="notification-result" class="result-box"></div>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ Инструкция по настройке</h3>
+            <ol>
+                <li>Создайте бота через <strong>@BotFather</strong> в Telegram</li>
+                <li>Скопируйте токен бота и добавьте в секреты как <code>TELEGRAM_BOT_TOKEN</code></li>
+                <li>Добавьте бота как администратора в ваш канал</li>
+                <li>Укажите ID канала или @username канала в секретах как <code>TELEGRAM_CHANNEL_ID</code></li>
+                <li>Проверьте подключение и отправляйте уведомления!</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
